@@ -173,7 +173,7 @@ const currentDevelopers = [
     location: 'Glen Allen, VA',
     github: 'https://github.com/keifnao',
     linkedin: 'https://www.linkedin.com/in/jaewon-cha-4359b1262/',
-  }
+  },
 ];
 
 const pastDevelopers = [
