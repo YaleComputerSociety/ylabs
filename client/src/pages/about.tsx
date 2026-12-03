@@ -166,6 +166,14 @@ const currentDevelopers = [
     github: 'https://github.com/cphanhth',
     linkedin: 'https://linkedin.com/in/christianphanhthourath',
   },
+  {
+    name: 'Jaewon Cha',
+    position: 'Developer',
+    image: '/assets/developers/JaewonCha.jpg',
+    location: 'Glen Allen, VA',
+    github: 'https://github.com/keifnao',
+    linkedin: 'https://www.linkedin.com/in/jaewon-cha-4359b1262/',
+  }
 ];
 
 const pastDevelopers = [
