@@ -24,6 +24,8 @@ import { isPrimaryNavLinkActive, primaryNavLinks } from './navigationLinks';
 import { wasSignedInLastVisit } from '../utils/lastKnownSession';
 import { navFocusRingSx } from '../utils/focusRing';
 import { CloseIcon, MenuIcon } from './shared/icons';
+import AppsDropdown from './navbar/AppsDropdown';
+import ThemeToggle from './navbar/ThemeToggle';
 
 import { ThemeProvider } from '@mui/material/styles';
 import theme from '../utils/muiTheme';
@@ -259,14 +261,19 @@ export default function Navbar() {
                       })}
                     </Box>
                     {isAdmin && <AnalyticsButton />}
-                    <Box
-                      aria-hidden={isAuthLoading || undefined}
-                      sx={{ visibility: isAuthLoading ? 'hidden' : 'visible' }}
-                    >
-                      <UserButton />
-                    </Box>
                   </>
                 )}
+                {/* The y/cs order, shared by every product: launcher, theme, avatar. */}
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
+                  <AppsDropdown />
+                  <ThemeToggle />
+                  <Box
+                    aria-hidden={isAuthLoading || undefined}
+                    sx={{ visibility: isAuthLoading ? 'hidden' : 'visible' }}
+                  >
+                    <UserButton />
+                  </Box>
+                </Box>
                 {isMobile && (
                   <IconButton
                     size="large"
@@ -334,6 +341,10 @@ export default function Navbar() {
                         );
                       })}
                     </Box>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
+                      <AppsDropdown />
+                      <ThemeToggle />
+                    </Box>
                     <Button
                       component={Link}
                       to="/login"
@@ -350,6 +361,12 @@ export default function Navbar() {
                       Sign in
                     </Button>
                   </>
+                )}
+                {isMobile && (
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
+                    <AppsDropdown />
+                    <ThemeToggle />
+                  </Box>
                 )}
                 {isMobile && (
                   <IconButton
