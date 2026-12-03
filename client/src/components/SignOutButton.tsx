@@ -5,6 +5,7 @@ import Button from '@mui/material/Button';
 
 import { buildApiUrl } from '../utils/apiBaseUrl';
 import { navFocusRingSx } from '../utils/focusRing';
+import { clearYalemojiCache } from '../utils/yalemojiCache';
 
 const MAX_LOGOUT_RETURN_PATH_LENGTH = 2048;
 
@@ -20,6 +21,7 @@ const storeLogoutReturnPath = () => {
 
 const SignOutButton = () => {
   const handleLogout = () => {
+    clearYalemojiCache();
     storeLogoutReturnPath();
     window.location.href = buildApiUrl('/logout');
   };

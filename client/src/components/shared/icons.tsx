@@ -207,3 +207,35 @@ export const CompactViewIcon = (props: IconProps) => (
     <line x1="3" y1="19" x2="3.01" y2="19" />
   </Icon>
 );
+
+/** Light mode: shown while the light theme is active. */
+export const SunIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+  </Icon>
+);
+
+/** Dark mode: shown while the dark theme is active. */
+export const MoonIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+  </Icon>
+);
+
+/** A generic person, for a signed-in student with neither a Yalemoji nor initials. */
+export const UserIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21a8 8 0 0 1 16 0" />
+  </Icon>
+);
+
+/** The y/cs application launcher: a 3x3 grid of dots. */
+export const AppsGridIcon = (props: IconProps) => (
+  <Icon {...props} strokeWidth={0} fill="currentColor">
+    {[5, 12, 19].flatMap((cy) =>
+      [5, 12, 19].map((cx) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="2.2" />),
+    )}
+  </Icon>
+);

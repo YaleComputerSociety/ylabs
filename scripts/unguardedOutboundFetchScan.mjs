@@ -35,6 +35,14 @@ export const REVIEWED_OUTBOUND_FETCHES = new Map([
     },
   ],
   [
+    'server/src/services/yalemojiService.ts',
+    {
+      calls: 1,
+      reason:
+        'asks the fixed Yalemoji API origin, or an operator-configured YALEMOJI_API_URL that must be https (http only for loopback in development), for the session netid; only the validated netid varies in the path and redirects are refused',
+    },
+  ],
+  [
     'server/src/services/posthogPersonDeletionService.ts',
     {
       calls: 1,

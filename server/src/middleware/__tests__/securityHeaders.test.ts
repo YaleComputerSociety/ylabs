@@ -230,7 +230,7 @@ describe('securityHeaders', () => {
     const imageDirective = csp.split('; ').find((directive) => directive.startsWith('img-src '));
 
     expect(imageDirective).toBe(
-      "img-src 'self' data: blob: https://yale.edu https://*.yale.edu https://ysm-res.cloudinary.com https://yalies.io https://*.yalies.io",
+      "img-src 'self' data: blob: https://yale.edu https://*.yale.edu https://ysm-res.cloudinary.com https://yalies.io https://*.yalies.io https://storage.googleapis.com/yalemoji-avatars/",
     );
     expect(imageDirective).not.toMatch(/\shttps:(?:\s|$)/);
   });

@@ -522,7 +522,7 @@ const ResearchFilterDisclosure = ({
   const selectFieldLabelClassName = isSidebar
     ? 'grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-2 text-sm font-medium text-ink'
     : 'block min-w-0 text-sm font-medium text-ink';
-  const selectClassName = `yr-focus-ring ${isSidebar ? '' : 'mt-1 '}min-h-11 w-full min-w-0 rounded-control border border-[var(--yr-line-control)] bg-white px-3 text-base text-ink`;
+  const selectClassName = `yr-focus-ring ${isSidebar ? '' : 'mt-1 '}min-h-11 w-full min-w-0 rounded-control border border-[var(--yr-line-control)] bg-panel px-3 text-base text-ink`;
 
   const filterFields = (
     <fieldset className="min-w-0 border-0 p-0">
