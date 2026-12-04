@@ -166,6 +166,13 @@ const currentDevelopers = [
     github: 'https://github.com/cphanhth',
     linkedin: 'https://linkedin.com/in/christianphanhthourath',
   },
+  {
+    name: 'Amanda Lai',
+    position: 'Developer',
+    image: '/assets/developers/AmandaLai.jpeg',
+    location: 'Milpitas, CA',
+    linkedin: 'https://linkedin.com/in/amanda-lai-346b75296',
+  },
 ];
 
 const pastDevelopers = [
