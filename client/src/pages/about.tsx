@@ -191,7 +191,7 @@ const currentDevelopers = [
     linkedin: 'https://linkedin.com/in/amanda-lai-346b75296',
   },
   {
-    name: 'juntian deng',
+    name: 'Juntian Deng',
     position: 'Developer',
     image: '/assets/developers/JuntianDeng.jpeg',
     linkedin: 'https://www.linkedin.com/in/juntian-deng-628964408/',
