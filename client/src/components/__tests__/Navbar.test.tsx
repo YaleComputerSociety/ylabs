@@ -202,6 +202,27 @@ describe('Navbar', () => {
   });
 
   it.each([
+    ['signed-in desktop', false, () => renderNavbar()],
+    ['signed-out desktop', false, () => renderGuestNavbar()],
+    ['signed-in mobile', true, () => renderNavbar()],
+    ['signed-out mobile', true, () => renderGuestNavbar()],
+  ])('puts the theme toggle before the app launcher for %s', (_state, isMobile, renderView) => {
+    mockIsMobile = isMobile;
+    renderView();
+
+    const theme = screen.getByRole('button', { name: /switch to (dark|light) mode/i });
+    const launcher = screen.getByRole('button', { name: 'Yale apps' });
+    expect(theme.compareDocumentPosition(launcher) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    const avatar = screen.queryByRole('button', { name: 'Open user menu' });
+    if (avatar) {
+      expect(
+        launcher.compareDocumentPosition(avatar) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    }
+  });
+
+  it.each([
     ['signed-in', () => renderNavbar()],
     ['signed-out', () => renderGuestNavbar()],
   ])('names the mobile navigation drawer dialog for %s visitors', (_state, renderView) => {
