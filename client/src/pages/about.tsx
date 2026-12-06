@@ -194,7 +194,7 @@ const currentDevelopers = [
     name: 'Juntian Deng',
     position: 'Developer',
     image: '/assets/developers/JuntianDeng.jpeg',
-    location: 'Salt Lake City, Utah',
+    location: 'Salt Lake City, UT',
     linkedin: 'https://www.linkedin.com/in/juntian-deng-628964408/',
   },
 ];
