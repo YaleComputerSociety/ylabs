@@ -183,6 +183,13 @@ const currentDevelopers = [
     github: 'https://github.com/keifnao',
     linkedin: 'https://www.linkedin.com/in/jaewon-cha-4359b1262/',
   },
+  {
+    name: 'Amanda Lai',
+    position: 'Developer',
+    image: '/assets/developers/AmandaLai.jpeg',
+    location: 'Milpitas, CA',
+    linkedin: 'https://linkedin.com/in/amanda-lai-346b75296',
+  },
 ];
 
 const pastDevelopers = [
