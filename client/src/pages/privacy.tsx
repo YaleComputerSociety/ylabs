@@ -85,6 +85,11 @@ const Privacy = () => {
             with your account until you delete them or delete your account.
           </p>
           <p className={BODY_CLASS}>
+            While you are signed in, y/labs asks Yalemoji, another y/cs product, for your avatar
+            using your netid. The avatar images load from Yalemoji&apos;s Google Cloud Storage,
+            which sees your IP address when your browser fetches them.
+          </p>
+          <p className={BODY_CLASS}>
             Signing in adds your netid and your role at Yale to the same session cookie, beside the
             random id, along with a random sign-in id, the time you signed in, and a few account
             flags, such as whether you are an administrator. It keeps you signed in for up to{' '}

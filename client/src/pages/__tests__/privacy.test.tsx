@@ -36,7 +36,15 @@ describe('Privacy', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'What y/labs collects' })).toBeTruthy();
     const text = document.body.textContent ?? '';
-    for (const service of ['PostHog', 'OpenAI', 'Sentry', 'Google Fonts', 'Yale CAS', 'Yalies']) {
+    for (const service of [
+      'PostHog',
+      'OpenAI',
+      'Sentry',
+      'Google Fonts',
+      'Yale CAS',
+      'Yalies',
+      'Yalemoji',
+    ]) {
       expect(text).toContain(service);
     }
     expect(text).toContain('1,095 days');
