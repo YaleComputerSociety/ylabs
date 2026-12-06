@@ -22,6 +22,8 @@ const IMG_SRC_ORIGINS = [
   'https://ysm-res.cloudinary.com',
   'https://yalies.io',
   'https://*.yalies.io',
+  // Yalemoji avatar foregrounds and backgrounds, scoped to the avatar bucket's path.
+  'https://storage.googleapis.com/yalemoji-avatars/',
 ];
 
 const SENTRY_INGEST_HOST = /^o\d+\.ingest(?:\.[a-z]{2})?\.sentry\.io$/;

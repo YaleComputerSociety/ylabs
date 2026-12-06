@@ -42,6 +42,7 @@ The web services' start command, instance type, region, and health check path ar
 | Sentry | Server and browser error reports (`docs/research-journey-analytics.md`, Error Reporting) | Maintainer |
 | OpenAI | Search query embeddings, the Meilisearch embedder, and the LLM scraper lanes | Maintainer |
 | Yalies | Login classification and the directory scraper | Maintainer |
+| Yalemoji | The signed-in student's avatar in the navigation bar; y/labs holds its own app key from the y/cs Yalemoji key table | y/cs |
 | Yale CAS | Login; it needs no credential, only `SSOBASEURL` and a callback on `SERVER_BASE_URL` | Yale |
 | External uptime monitor on `https://yalelabs.io/api/ready` | Production outage alerts (`docs/release-process.md`, "Monitoring production") | Maintainer; the provider is not yet recorded |
 
@@ -69,6 +70,8 @@ A Render service is therefore a deployed runtime whatever `NODE_ENV` says, unles
 | `MEILISEARCH_WRITE_API_KEY` | Yes | The environment's document-sync key (`ylabs-<prefix>-web-docsync`), which can only add and delete documents in its own index, for live sync after edits and gate changes. Never the reindex key, which lives on the operator service. | Yes |
 | `OPENAI_API_KEY` | No | Search query embedding is skipped and search serves its keyword leg only. | Yes |
 | `YALIES_API_KEY` | No | Login still works, but classification falls back to the `userType` a previous login stored, or `unknown`. | Yes |
+| `YALEMOJI_API_KEY` | No | The y/labs key from the y/cs Yalemoji key table, read only by `server/src/services/yalemojiService.ts`. Without it `GET /api/users/me/yalemoji` answers `503` and the navigation bar shows initials; nothing else changes. Never give it a `VITE_` prefix, because Vite ships those to the browser. | Yes |
+| `YALEMOJI_API_URL` | No | Defaults to `https://www.yalemoji.com`. Must be `https`; plain `http` is accepted only for a loopback host while `NODE_ENV` is `development`. | No |
 | `SENTRY_DSN` | No | No server error reports. | Treat as secret, because it lets anyone post events into the project |
 | `SENTRY_ENVIRONMENT` | No | Reports are labelled with `NODE_ENV`, or `development`. | No |
 | `SENTRY_RELEASE` | No | Falls back to `RENDER_GIT_COMMIT`, which Render sets on every deploy, so leave it unset. | No |

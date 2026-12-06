@@ -378,6 +378,14 @@ Program pages get only the page-level head, because `/api/programs` is sign-in o
 The site-wide share image, the `robots` meta and the CSP are untouched, and nothing inline is added to the head.
 `server/src/__tests__/pageShellMetadata.integration.test.ts` pins this through the mounted app, and `server/src/utils/__tests__/pageShellHead.test.ts` fails if `client/index.html` stops carrying a tag the renderer rewrites.
 
+### Yalemoji avatar
+
+`GET /api/users/me/yalemoji` answers the signed-in account holder's own Yalemoji avatar, and is the only place y/labs talks to Yalemoji.
+The netid comes from the session only, never from the request, and `YALEMOJI_API_KEY` is read only by `server/src/services/yalemojiService.ts`, so the browser never holds the key.
+The service answers the avatar, `null` when Yalemoji answered 404, or `undefined` for every other outcome (no key, a bad netid, a non-404 status, a timeout, a redirect, a malformed body), and the route turns `undefined` into `503` so the client keeps its last avatar instead of offering to create one.
+The request has a 3 second timeout, refuses redirects, and goes only to `https://www.yalemoji.com` or an operator-set `YALEMOJI_API_URL` that must be `https`, which is why it is a reviewed exemption in `scripts/unguardedOutboundFetchScan.mjs`.
+Avatar images load from `https://storage.googleapis.com/yalemoji-avatars/`, the one path `img-src` allows on that host.
+
 SSRF protection lives in `server/src/utils/ssrfGuard.ts`.
 Any outbound fetch to a host derived from user input or stored data must go through it.
 Use `assertPublicHttpUrl`, `ssrfSafeLookup`, and `ssrfSafeAgents` as appropriate.

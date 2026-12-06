@@ -157,6 +157,14 @@ Every one of those five scales gives its blue member a tokened background and a 
 Four were authored that way in one early commit and the fifth appeared three months later, so this is a recurring habit rather than one historical event: a pass that tokens brand backgrounds reaches scale members as collateral.
 Resolve it by changing each scale as a whole, never by tokening the blue member alone.
 
+### Dark mode
+
+- Dark mode is a second set of values for the same tokens, in `src/themeDark.css`, keyed on `<html data-theme="dark">`.
+- A component never names a dark colour; it uses the tokens, and the tokens follow the theme.
+- `public/assets/theme-init.js` applies the saved choice before the bundle runs, so the first paint is already in the right theme, and `src/utils/theme.ts` owns every change after that.
+- The Tailwind state scales that student-facing surfaces use (`amber`, `red`, `emerald`, `green`, `blue` at their tint and text steps) are restated there with their lightness flipped, so a warning keeps its meaning in both themes.
+- A surface uses `bg-panel`, never `bg-white`, because `white` is the one colour that cannot follow the theme: it is also the text on every `bg-brand` fill.
+
 ## 3. Typography Rules
 
 Two families, defined as `--yr-font-serif` and `--yr-font-body` and aliased to Tailwind `font-serif` and `font-sans`.

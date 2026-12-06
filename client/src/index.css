@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './tailwindPalette.css';
+@import './themeDark.css';
 
 /* `inline` so a utility compiles to the `--yr-*` variable itself, which is what the
    design-token guards in src/__tests__ resolve against `:root`. */

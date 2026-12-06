@@ -151,7 +151,7 @@ export default function EntityCorrectionReportPanel({
             aria-modal="true"
             aria-labelledby="report-title"
             onKeyDown={handleDialogKeyDown}
-            className="w-full max-w-lg rounded-overlay bg-white p-6 shadow-yr-modal"
+            className="w-full max-w-lg rounded-overlay bg-panel p-6 shadow-yr-modal"
           >
             <form onSubmit={(event) => void submit(event)}>
               <h2 id="report-title" className="text-lg font-semibold text-ink">

@@ -1,0 +1,90 @@
+/* Dark mode, as a second set of values for the same tokens.
+
+   Nothing in a component names a dark colour. `<html data-theme="dark">` (set by
+   public/assets/theme-init.js before first paint, and by src/utils/theme.ts after) swaps the
+   `--yr-*` tokens and the Tailwind state scales that student-facing surfaces use, and
+   every `bg-panel`, `text-ink`, `border-line` and `.yr-*` class follows.
+
+   This is a token file in the sense of rawColorValueGuard: it is one of the places a hex
+   value belongs. It lives apart from index.css so the light `:root` block stays the one
+   block the design-token guards read. */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --yr-blue: #3b7fc4;
+  --yr-navy: #2a64a0;
+  --yr-page: #0f1620;
+  --yr-ivory: #0f1620;
+  --yr-parchment: #141c27;
+  --yr-gold: #c9ad72;
+  --yr-text: #e4e9f0;
+  --yr-border: #263140;
+  --yr-border-warm: #2e3643;
+  --yr-ink: #e6ebf2;
+  --yr-ink-soft: #c3cbd6;
+  --yr-muted: #9ea8b6;
+  --yr-line: var(--yr-border);
+  --yr-line-strong: #3a4657;
+  --yr-line-control: #6e7a8b;
+  --yr-paper: var(--yr-page);
+  --yr-panel: #161f2b;
+  --yr-panel-muted: #1b2532;
+  --yr-blue-soft: #1a2c44;
+  --yr-blue-border: #2c4a70;
+  --yr-gold-soft: #2a2417;
+  --yr-gold-deep: #e3c98e;
+  --yr-green: #5cc19f;
+  --yr-green-soft: #142e27;
+  --yr-shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 1px rgba(0, 0, 0, 0.2);
+  --yr-shadow-lifted: 0 2px 4px rgba(0, 0, 0, 0.3), 0 12px 28px rgba(0, 0, 0, 0.35);
+  --yr-shadow-overlay: 0 4px 8px rgba(0, 0, 0, 0.35), 0 18px 38px rgba(0, 0, 0, 0.45);
+  --yr-shadow-modal: 0 8px 16px rgba(0, 0, 0, 0.4), 0 32px 64px rgba(0, 0, 0, 0.5);
+  --yr-scrim: rgba(3, 7, 12, 0.66);
+
+  /* The state scales keep their meaning and flip their lightness: a `-50` tint becomes
+     a deep wash, and the `-700` to `-900` text on it becomes a light step. */
+  --color-amber-50: #2a2110;
+  --color-amber-100: #3a2d12;
+  --color-amber-200: #5a4518;
+  --color-amber-300: #7a5d1c;
+  --color-amber-700: #f2c464;
+  --color-amber-800: #f5d083;
+  --color-amber-900: #f8dca2;
+  --color-red-50: #2c1517;
+  --color-red-100: #3d1b1e;
+  --color-red-200: #5c2529;
+  --color-red-300: #7d3035;
+  --color-red-700: #f6a3a3;
+  --color-red-800: #f8b8b8;
+  --color-red-900: #facccc;
+  --color-emerald-50: #10291f;
+  --color-emerald-100: #153628;
+  --color-emerald-200: #1f4e3a;
+  --color-emerald-700: #7fdcb6;
+  --color-emerald-800: #9ce5c6;
+  --color-green-50: #11291a;
+  --color-green-200: #1f4e30;
+  --color-green-700: #86dba0;
+  --color-green-800: #a2e4b6;
+  --color-blue-50: #14243a;
+  --color-blue-200: #24406a;
+  --color-blue-700: #9cc3ef;
+  --color-blue-800: #b4d2f3;
+  --color-gray-200: var(--yr-border);
+  --color-gray-400: #7f8a99;
+}
+
+/* MUI paints its own surfaces from the light palette; follow the tokens instead. */
+:root[data-theme='dark'] .MuiPaper-root {
+  background-color: var(--yr-panel);
+  color: var(--yr-ink);
+}
+
+:root[data-theme='dark'] .MuiDivider-root {
+  border-color: var(--yr-line);
+}
+
+:root[data-theme='dark'] img[src$='/brand/yale-research-mark.svg'] {
+  filter: brightness(0) invert(1);
+}
