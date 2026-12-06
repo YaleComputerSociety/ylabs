@@ -4,6 +4,30 @@ Standing decisions about dependency advisories and version pins, so a Dependabot
 The gate is moderate and above: `yarn security:audit:production` plus the recursive audits in `.github/workflows/ci.yml`.
 A low advisory below that gate is a judgement call, and the ones we have judged are recorded here.
 
+## 2026-12-06: Mongoose 9.12, MongoDB driver 7.8, and a sweep of new advisories clear the audit gate (#6553)
+
+Advisories published in early December failed both audits on every open pull request at once.
+The root and `server` projects move `mongoose` and its resolution to 9.12.2 together for GHSA-xfcm-rmv3-crmq and GHSA-25v4-hrwm-qj9f.
+`server` moves its direct `mongodb` dependency from `~7.7.0` to `~7.8.0`, the line Mongoose 9.12 pins.
+Without that move the install carries two drivers and two `bson` copies, which broke the outage simulation in `devWriteLeaseStopCleanup.test.ts` because it patches only the top-level driver's `Collection.prototype`.
+The two Dependabot pull requests that each bumped one workspace (#6549, #6550) are superseded, because each still failed the audit on the other.
+
+The rest are in-range patch moves:
+
+- `minimatch` 11.0.4 to 11.0.10 in all three `resolutions` blocks.
+- `glob` 14.0.3 to 14.0.7 in the `server` and `client` `resolutions`.
+- `react-router-dom` `^7.18.4` to `^7.18.7` in `client`, which moves its exactly pinned `react-router` with it.
+- `cross-spawn` 7.0.6 to 7.1.2 in the root and `server` lockfiles, and `dompurify` 3.4.17 to 3.5.1 in the `client` lockfile, both through `yarn up -R` because every parent range already admits the fix.
+This supersedes #6551.
+
+`tar` moves across a major, from 7.5.22 to 8.1.3, in the `server` and `client` `resolutions`.
+Every 7.x release is inside a `<8.0.0` advisory, so no in-range version exists.
+Its parents, `node-gyp` 11.5.0 and `cacache` 19.0.1, declare `^7.4.3`, so this substitutes a major neither has been tested against.
+That is accepted because `node-gyp` is reached only as Yarn's implicit fallback for packages that build native code, and no installed package declares a `binding.gyp` build, so neither parent extracts an archive in this install.
+`tar` 8 still publishes a `require` export, so a parent that does load it gets the CommonJS build it expects.
+The exit condition is a `node-gyp` and `cacache` release that accepts `tar` 8; take it and the pin then sits in range.
+A dependency that adds a native build invalidates this judgement, so re-read it before adding one.
+
 ## 2026-11-08: Search spell correction reads an English word list from `an-array-of-english-words` (#5493)
 
 The server depends on `an-array-of-english-words` 2.0.0, pinned exactly, so the corrector can tell a real word from a typo: it rewrote "intro" to "into" because the corpus never uses "intro".
