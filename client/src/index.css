@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './tailwindPalette.css';
+@import './themeDark.css';
 
 /* `inline` so a utility compiles to the `--yr-*` variable itself, which is what the
    design-token guards in src/__tests__ resolve against `:root`. */
@@ -174,6 +175,10 @@ code {
   [type='search'] {
     appearance: textfield;
     outline-offset: -2px;
+  }
+
+  [type='search']::-webkit-search-cancel-button {
+    margin-inline-start: 0.5rem;
   }
 
   h1,

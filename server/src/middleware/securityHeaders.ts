@@ -3,6 +3,7 @@ import {
   allowsNonProductionSecurityBypass,
   requiresDeployedRuntimeSecurity,
 } from '../utils/environment';
+import { posthogConnectOrigins } from '../utils/posthogConfig';
 
 const CONNECT_SRC_ORIGINS = [
   "'self'",
@@ -21,6 +22,8 @@ const IMG_SRC_ORIGINS = [
   'https://ysm-res.cloudinary.com',
   'https://yalies.io',
   'https://*.yalies.io',
+  // Yalemoji avatar foregrounds and backgrounds, scoped to the avatar bucket's path.
+  'https://storage.googleapis.com/yalemoji-avatars/',
 ];
 
 const SENTRY_INGEST_HOST = /^o\d+\.ingest(?:\.[a-z]{2})?\.sentry\.io$/;
@@ -43,6 +46,7 @@ const connectSrcDirective = (allowLocalDevelopmentConnect: boolean) => {
   const origins = [
     ...CONNECT_SRC_ORIGINS,
     ...(sentryOrigin ? [sentryOrigin] : []),
+    ...posthogConnectOrigins(),
     ...(allowLocalDevelopmentConnect ? ['http://localhost:4000'] : []),
   ];
   return `connect-src ${origins.join(' ')}`;

@@ -78,6 +78,13 @@ export const ArrowRightIcon = (props: IconProps) => (
   </Icon>
 );
 
+export const ArrowLeftIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M19 12H5" />
+    <path d="m12 19-7-7 7-7" />
+  </Icon>
+);
+
 export const ArrowUpIcon = (props: IconProps) => (
   <Icon {...props}>
     <path d="M12 19V5" />
@@ -136,6 +143,13 @@ export const MapPinIcon = (props: IconProps) => (
   </Icon>
 );
 
+export const InfoIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 11v5m0-8h.01" />
+  </Icon>
+);
+
 export const WarningIcon = (props: IconProps) => (
   <Icon {...props}>
     <path d="M12 9v2m0 4h.01M20.618 5.984A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
@@ -191,5 +205,37 @@ export const CompactViewIcon = (props: IconProps) => (
     <line x1="3" y1="9" x2="3.01" y2="9" />
     <line x1="3" y1="14" x2="3.01" y2="14" />
     <line x1="3" y1="19" x2="3.01" y2="19" />
+  </Icon>
+);
+
+/** Light mode: shown while the light theme is active. */
+export const SunIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+  </Icon>
+);
+
+/** Dark mode: shown while the dark theme is active. */
+export const MoonIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+  </Icon>
+);
+
+/** A generic person, for a signed-in student with neither a Yalemoji nor initials. */
+export const UserIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21a8 8 0 0 1 16 0" />
+  </Icon>
+);
+
+/** The y/cs application launcher: a 3x3 grid of dots. */
+export const AppsGridIcon = (props: IconProps) => (
+  <Icon {...props} strokeWidth={0} fill="currentColor">
+    {[5, 12, 19].flatMap((cy) =>
+      [5, 12, 19].map((cx) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="2.2" />),
+    )}
   </Icon>
 );

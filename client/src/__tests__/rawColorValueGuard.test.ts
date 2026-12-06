@@ -13,8 +13,15 @@ const HEX = /#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g;
  * literal values it can compute against and cannot read a CSS variable; the
  * mirror assertion below is what keeps it honest. `tailwindPalette.css` is the
  * third: it is Tailwind's own generic palette restated, not a y/labs colour.
+ * `themeDark.css` is the fourth: the dark-mode values of the same tokens, kept out of
+ * `index.css` so the light `:root` block stays the one block these guards read.
  */
-const TOKEN_FILES = new Set(['index.css', 'utils/muiTheme.ts', 'tailwindPalette.css']);
+const TOKEN_FILES = new Set([
+  'index.css',
+  'utils/muiTheme.ts',
+  'tailwindPalette.css',
+  'themeDark.css',
+]);
 
 const sourceFiles = (dir: string): string[] =>
   readdirSync(dir).flatMap((entry) => {

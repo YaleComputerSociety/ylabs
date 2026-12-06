@@ -138,7 +138,7 @@ Each gives its blue member a generic hue; every other `blue-` class in `src/` is
 | `ROLE_PILL_CLASSES` | `src/components/labs/LabMembersList.tsx` | twelve member roles |
 | `FIELD_COLORS` | `src/components/admin/AdminResearchAreas.tsx` | nine research fields |
 | `CATEGORY_COLORS` | `src/components/admin/AdminDepartments.tsx` | nine department categories |
-| `researchPlanStageMeta` | `src/utils/researchPlanStages.ts` | SAVED through APPLIED |
+| `researchPlanStageMeta` | `src/utils/researchPlanStages.ts` | SAVED through CLOSED, including the program results AWARDED and NOT_SELECTED |
 | fellowship cycle badge | `src/utils/fellowshipCycle.ts` | cycle states |
 | browsable kind badge | `src/types/browsable.ts` | entity kinds |
 | `toneClass` | `src/components/analytics/analyticsPresentation.tsx` | blue, green, amber, red |
@@ -156,6 +156,14 @@ Resolve it by changing each scale as a whole, never by tokening the blue member 
 Every one of those five scales gives its blue member a tokened background and a scale-hue text color, unlike its siblings, which pair a hue background with the matching hue text.
 Four were authored that way in one early commit and the fifth appeared three months later, so this is a recurring habit rather than one historical event: a pass that tokens brand backgrounds reaches scale members as collateral.
 Resolve it by changing each scale as a whole, never by tokening the blue member alone.
+
+### Dark mode
+
+- Dark mode is a second set of values for the same tokens, in `src/themeDark.css`, keyed on `<html data-theme="dark">`.
+- A component never names a dark colour; it uses the tokens, and the tokens follow the theme.
+- `public/assets/theme-init.js` applies the saved choice before the bundle runs, so the first paint is already in the right theme, and `src/utils/theme.ts` owns every change after that.
+- The Tailwind state scales that student-facing surfaces use (`amber`, `red`, `emerald`, `green`, `blue` at their tint and text steps) are restated there with their lightness flipped, so a warning keeps its meaning in both themes.
+- A surface uses `bg-panel`, never `bg-white`, because `white` is the one colour that cannot follow the theme: it is also the text on every `bg-brand` fill.
 
 ## 3. Typography Rules
 
@@ -254,6 +262,9 @@ A Tailwind ring sits at offset 0, so its outer edge is adjacent to the page, whe
 - Cards and panels: `panel` surface, `line` border, `shadow-yr-raised` elevation, rounded corners.
 - Chips and badges: soft tints (`brand-soft`, `gold-soft`, `success-soft`) with the matching strong text color.
 - All interactive controls have a minimum 44px touch target and a visible focus ring.
+The one exception is a link inside a sentence or a one-line notice, which meets WCAG 2.5.8 at 24px or more through `-my-1.5 inline-block py-1.5`, because a 44px box would overlap the neighbouring lines of text.
+Every standalone control still takes 44px.
+The one layout exception is the wide-layout `/research` sidebar's Undergrads group, whose checkbox rows take 28px and whose info tips take 24px, the WCAG 2.5.8 floor, so the sidebar fits 1280x720 without its own scrollbar (the owner chose to tighten the sidebar to fit rather than scroll or collapse it, 2026-11-12, #5963); the filter sheet below that layout keeps 44px rows.
 - A sort control is `SortMenu` from `src/components/shared/SortMenu.tsx`, a select-only combobox: Enter, Space, and the arrow keys open it on the current option, `aria-activedescendant` names the highlighted option, and Escape closes it with focus kept on the trigger.
 The research and program sort menus were two hand-rolled copies of one listbox, and both drifted off the keyboard contract, so do not write a third.
 - A transient alert or confirmation is `showAlert` or `confirmAction` from `src/utils/appDialogs.tsx`, which renders `src/components/shared/AppDialog.tsx` on an MUI `Dialog` with `role="alertdialog"`.
