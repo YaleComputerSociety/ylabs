@@ -190,6 +190,12 @@ const currentDevelopers = [
     location: 'Milpitas, CA',
     linkedin: 'https://linkedin.com/in/amanda-lai-346b75296',
   },
+  {
+    name: 'juntian deng',
+    position: 'Developer',
+    image: '/assets/developers/JuntianDeng.jpeg',
+    linkedin: 'https://www.linkedin.com/in/juntian-deng-628964408/',
+  },
 ];
 
 const pastDevelopers = [
