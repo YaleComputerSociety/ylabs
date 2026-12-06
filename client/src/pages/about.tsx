@@ -167,6 +167,15 @@ const currentDevelopers = [
     linkedin: 'https://linkedin.com/in/christianphanhthourath',
   },
   {
+    name: 'Frank Hu',
+    position: 'Developer',
+    image: '/assets/developers/FrankHu.jpeg',
+    location: 'Darien, CT',
+    website: 'https://jinfanhu.com',
+    github: 'https://github.com/jinfanfrankhu',
+    linkedin: 'https://www.linkedin.com/in/jinfanfrankhu',
+  },
+  {
     name: 'Jaewon Cha',
     position: 'Developer',
     image: '/assets/developers/JaewonCha.jpg',
