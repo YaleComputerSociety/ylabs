@@ -190,6 +190,14 @@ const currentDevelopers = [
     location: 'Milpitas, CA',
     linkedin: 'https://linkedin.com/in/amanda-lai-346b75296',
   },
+  {
+    name: 'Safa Fatima',
+    position: 'Developer',
+    image: '/assets/developers/SafaFatima.jpeg',
+    location: 'Fort Worth, TX',
+    github: 'https://github.com/safafatima936',
+    linkedin: 'https://www.linkedin.com/in/safa-fatima-b8a599380/',
+  },
 ];
 
 const pastDevelopers = [
