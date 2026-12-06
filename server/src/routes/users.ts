@@ -6,6 +6,7 @@ import { isAuthenticated, validateObjectId, validateResearchEntityId } from '../
 import { writeLimit } from '../middleware/rateLimiters';
 import * as userController from '../controllers/userController';
 import * as accountDataController from '../controllers/accountDataController';
+import { getOwnYalemoji } from '../controllers/yalemojiController';
 import { issueSessionCsrfToken, requireSessionCsrfToken } from '../middleware/sessionCsrfToken';
 import {
   getOwnDirectoryRemovalRequest,
@@ -69,6 +70,8 @@ router.put(
   validateResearchEntityId('entityId'),
   userController.updateSavedResearchEntityPlan,
 );
+
+router.get('/me/yalemoji', isAuthenticated, getOwnYalemoji);
 
 router.get(
   '/me/export',

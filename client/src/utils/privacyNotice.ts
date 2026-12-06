@@ -22,4 +22,5 @@ export const PRIVACY_NOTICE_DISCLOSED_ORIGINS = [
   'https://ysm-res.cloudinary.com',
   'https://yalies.io',
   'https://*.yalies.io',
+  'https://storage.googleapis.com/yalemoji-avatars/',
 ] as const;

@@ -11,6 +11,7 @@ import { setResearchAnalyticsEnabled } from '../utils/researchAnalytics';
 import { rememberSignedIn } from '../utils/lastKnownSession';
 import { HTTP_AUTH_REQUIRED_EVENT } from '../utils/httpStatusEvents';
 import { startProductAnalytics, stopProductAnalytics } from '../utils/productAnalytics';
+import { clearYalemojiCache } from '../utils/yalemojiCache';
 
 const UserContextProvider = ({ children }: PropsWithChildren) => {
   const [state, dispatch] = useReducer(userReducer, undefined, createInitialUserState);
@@ -43,6 +44,8 @@ const UserContextProvider = ({ children }: PropsWithChildren) => {
             payload: { isAuthenticated: true, user: data.user },
           });
         } else {
+          // Signed out, possibly by another tab: no earlier student's avatar may linger.
+          clearYalemojiCache();
           dispatch({
             type: 'FETCH_SUCCESS',
             payload: { isAuthenticated: false },
@@ -66,6 +69,7 @@ const UserContextProvider = ({ children }: PropsWithChildren) => {
 
   useEffect(() => {
     const onAuthRequired = () => {
+      clearYalemojiCache();
       setResearchAnalyticsEnabled(false);
       rememberSignedIn(false);
       stopProductAnalytics();
