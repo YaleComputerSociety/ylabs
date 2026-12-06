@@ -263,10 +263,10 @@ export default function Navbar() {
                     {isAdmin && <AnalyticsButton />}
                   </>
                 )}
-                {/* The y/cs order, shared by every product: launcher, theme, avatar. */}
+                {/* The y/cs order, shared by every product: theme, launcher, avatar. */}
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
-                  <AppsDropdown />
                   <ThemeToggle />
+                  <AppsDropdown />
                   <Box
                     aria-hidden={isAuthLoading || undefined}
                     sx={{ visibility: isAuthLoading ? 'hidden' : 'visible' }}
@@ -342,8 +342,8 @@ export default function Navbar() {
                       })}
                     </Box>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
-                      <AppsDropdown />
                       <ThemeToggle />
+                      <AppsDropdown />
                     </Box>
                     <Button
                       component={Link}
@@ -364,8 +364,8 @@ export default function Navbar() {
                 )}
                 {isMobile && (
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
-                    <AppsDropdown />
                     <ThemeToggle />
+                    <AppsDropdown />
                   </Box>
                 )}
                 {isMobile && (

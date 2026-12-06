@@ -167,12 +167,28 @@ const currentDevelopers = [
     linkedin: 'https://linkedin.com/in/christianphanhthourath',
   },
   {
+    name: 'Frank Hu',
+    position: 'Developer',
+    image: '/assets/developers/FrankHu.jpeg',
+    location: 'Darien, CT',
+    website: 'https://jinfanhu.com',
+    github: 'https://github.com/jinfanfrankhu',
+    linkedin: 'https://www.linkedin.com/in/jinfanfrankhu',
+  },
+  {
     name: 'Jaewon Cha',
     position: 'Developer',
     image: '/assets/developers/JaewonCha.jpg',
     location: 'Glen Allen, VA',
     github: 'https://github.com/keifnao',
     linkedin: 'https://www.linkedin.com/in/jaewon-cha-4359b1262/',
+  },
+  {
+    name: 'Amanda Lai',
+    position: 'Developer',
+    image: '/assets/developers/AmandaLai.jpeg',
+    location: 'Milpitas, CA',
+    linkedin: 'https://linkedin.com/in/amanda-lai-346b75296',
   },
 ];
 
