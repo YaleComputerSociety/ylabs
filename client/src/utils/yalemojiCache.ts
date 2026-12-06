@@ -191,6 +191,15 @@ const scheduleDelayedRefresh = (netid: string, entry: Entry) => {
 };
 
 /**
+ * True once the y/labs API has answered for `netid` in this document. A `null` avatar
+ * means "none" only when this is true; before an answer, or when the lookup is
+ * unavailable, `null` only means "not known". Read it inside a listener: every listener
+ * call follows any change to it.
+ */
+export const isYalemojiConfirmed = (netid: string): boolean =>
+  entries.get(netid.trim().toLowerCase())?.confirmed === true;
+
+/**
  * Subscribe to the avatar for `netid`. The listener is called at once with whatever is
  * cached, then again whenever the avatar changes. Returns the unsubscribe function.
  */

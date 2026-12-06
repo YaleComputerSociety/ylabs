@@ -16,7 +16,12 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import UserContext from '../contexts/UserContext';
 import { buildApiUrl } from '../utils/apiBaseUrl';
 import { menuItemFocusRingSx, navFocusRingSx } from '../utils/focusRing';
-import { clearYalemojiCache, subscribeYalemoji, type YalemojiAvatar } from '../utils/yalemojiCache';
+import {
+  clearYalemojiCache,
+  isYalemojiConfirmed,
+  subscribeYalemoji,
+  type YalemojiAvatar,
+} from '../utils/yalemojiCache';
 import { YALEMOJI_CREATE_URL, YALEMOJI_EDITOR_URL } from '../utils/yalemojiLinks';
 import YalemojiLink from './navbar/YalemojiLink';
 import { UserIcon } from './shared/icons';
@@ -44,15 +49,25 @@ export const netIdInitials = (netId: string | undefined): string => {
   return `${first}${last}`;
 };
 
+interface YalemojiState {
+  avatar: YalemojiAvatar | null;
+  /** True only when the y/labs API has answered that the student has no Yalemoji. */
+  confirmedNone: boolean;
+}
+
+const UNKNOWN_YALEMOJI: YalemojiState = { avatar: null, confirmedNone: false };
+
 /** Subscribes to the shared avatar cache for the signed-in netid. */
-const useYalemojiAvatar = (netId: string | undefined): YalemojiAvatar | null => {
+const useYalemojiAvatar = (netId: string | undefined): YalemojiState => {
   // Keyed by netid, so a previous account's avatar can never render for the next one.
-  const [state, setState] = useState<{ netId: string; avatar: YalemojiAvatar | null } | null>(null);
+  const [state, setState] = useState<({ netId: string } & YalemojiState) | null>(null);
   useEffect(() => {
     if (!netId) return undefined;
-    return subscribeYalemoji(netId, (avatar) => setState({ netId, avatar }));
+    return subscribeYalemoji(netId, (avatar) =>
+      setState({ netId, avatar, confirmedNone: !avatar && isYalemojiConfirmed(netId) }),
+    );
   }, [netId]);
-  return netId && state?.netId === netId ? state.avatar : null;
+  return netId && state?.netId === netId ? state : UNKNOWN_YALEMOJI;
 };
 
 const UserButton = () => {
@@ -66,7 +81,10 @@ const UserButton = () => {
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const isMobile = useMediaQuery('(max-width:640px)');
 
-  const avatar = useYalemojiAvatar(user?.netId);
+  const { avatar, confirmedNone } = useYalemojiAvatar(user?.netId);
+  // Offer to make a Yalemoji only once the API has said there is none. While the answer
+  // is pending, or the lookup is unavailable, the header shows initials and links nowhere.
+  const linksToYalemoji = Boolean(avatar) || confirmedNone;
   // A foreground that fails to load falls back to initials, but the student still has a
   // Yalemoji, so the header keeps offering to edit it rather than to make one.
   const showsAvatar = Boolean(avatar && brokenImage !== avatar.png_url);
@@ -108,6 +126,96 @@ const UserButton = () => {
   };
 
   const fallback = initials ? <span aria-hidden="true">{initials}</span> : <UserIcon size={18} />;
+
+  const headerTileSx = {
+    position: 'relative',
+    boxSizing: 'border-box',
+    minHeight: isMobile ? '168px' : '108px',
+    padding: showsAvatar ? '2px 16px' : '11px 16px 13px',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    color: 'white',
+    backgroundColor: 'var(--yr-blue)',
+    backgroundImage: tileBackground,
+    // Yalemoji backgrounds use preserveAspectRatio="none", so the tile stays square.
+    backgroundSize: isMobile
+      ? 'calc(100vw - 16px) calc(100vw - 16px)'
+      : `${MENU_WIDTH}px ${MENU_WIDTH}px`,
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+  } as const;
+
+  const headerContent = (
+    <>
+      {avatar && showsAvatar ? (
+        <Box
+          component="img"
+          src={avatar.png_url}
+          alt="Your Yalemoji"
+          onError={() => setBrokenImage(avatar.png_url)}
+          sx={{
+            width: isMobile ? '104px' : '80px',
+            height: isMobile ? '104px' : '80px',
+            objectFit: 'contain',
+          }}
+        />
+      ) : (
+        <Box
+          aria-hidden="true"
+          sx={{
+            minHeight: '42px',
+            display: 'grid',
+            placeItems: 'center',
+            fontSize: '2.2rem',
+            lineHeight: 1,
+            fontWeight: 700,
+          }}
+        >
+          {initials || <UserIcon size={30} />}
+        </Box>
+      )}
+      {avatar ? (
+        <Box
+          component="img"
+          src="/apps-panel/yalemoji-edit.svg"
+          alt=""
+          width={20}
+          height={16}
+          sx={{
+            position: 'absolute',
+            right: '14px',
+            bottom: '12px',
+            width: '20px',
+            height: 'auto',
+            filter: 'drop-shadow(0 1px 2px color-mix(in srgb, black 40%, transparent))',
+          }}
+        />
+      ) : confirmedNone ? (
+        <Box
+          component="span"
+          className="yr-yalemoji-create"
+          sx={{
+            mt: '10px',
+            px: '14px',
+            py: '6px',
+            border: '1px solid white',
+            borderRadius: '999px',
+            backgroundColor: 'white',
+            color: 'var(--yr-blue)',
+            fontSize: '12.5px',
+            fontWeight: 600,
+            lineHeight: 1.2,
+            transition:
+              'background-color var(--yr-motion-base) ease, color var(--yr-motion-base) ease',
+          }}
+        >
+          Make your Yalemoji
+        </Box>
+      ) : null}
+    </>
+  );
 
   return (
     <Box>
@@ -185,106 +293,31 @@ const UserButton = () => {
           },
         }}
       >
-        <MenuItem
-          component={YalemojiLink}
-          href={avatar ? YALEMOJI_EDITOR_URL : YALEMOJI_CREATE_URL}
-          onClick={handleClose}
-          aria-label={avatar ? 'Edit your Yalemoji' : 'Make your Yalemoji'}
-          disableRipple
-          sx={{
-            position: 'relative',
-            boxSizing: 'border-box',
-            minHeight: isMobile ? '168px' : '108px',
-            padding: showsAvatar ? '2px 16px' : '11px 16px 13px',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: 'white',
-            backgroundColor: 'var(--yr-blue)',
-            backgroundImage: tileBackground,
-            // Yalemoji backgrounds use preserveAspectRatio="none", so the tile stays square.
-            backgroundSize: isMobile
-              ? 'calc(100vw - 16px) calc(100vw - 16px)'
-              : `${MENU_WIDTH}px ${MENU_WIDTH}px`,
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-            '&:hover, &.Mui-focusVisible': {
-              backgroundColor: 'var(--yr-blue)',
-            },
-            '&:hover .yr-yalemoji-create, &:focus-visible .yr-yalemoji-create': {
-              backgroundColor: 'transparent',
-              color: 'white',
-            },
-            ...menuItemFocusRingSx,
-          }}
-        >
-          {avatar && showsAvatar ? (
-            <Box
-              component="img"
-              src={avatar.png_url}
-              alt="Your Yalemoji"
-              onError={() => setBrokenImage(avatar.png_url)}
-              sx={{
-                width: isMobile ? '104px' : '80px',
-                height: isMobile ? '104px' : '80px',
-                objectFit: 'contain',
-              }}
-            />
-          ) : (
-            <Box
-              aria-hidden="true"
-              sx={{
-                minHeight: '42px',
-                display: 'grid',
-                placeItems: 'center',
-                fontSize: '2.2rem',
-                lineHeight: 1,
-                fontWeight: 700,
-              }}
-            >
-              {initials || <UserIcon size={30} />}
-            </Box>
-          )}
-          {avatar ? (
-            <Box
-              component="img"
-              src="/apps-panel/yalemoji-edit.svg"
-              alt=""
-              width={20}
-              height={16}
-              sx={{
-                position: 'absolute',
-                right: '14px',
-                bottom: '12px',
-                width: '20px',
-                height: 'auto',
-                filter: 'drop-shadow(0 1px 2px color-mix(in srgb, black 40%, transparent))',
-              }}
-            />
-          ) : (
-            <Box
-              component="span"
-              className="yr-yalemoji-create"
-              sx={{
-                mt: '10px',
-                px: '14px',
-                py: '6px',
-                border: '1px solid white',
-                borderRadius: '999px',
-                backgroundColor: 'white',
-                color: 'var(--yr-blue)',
-                fontSize: '12.5px',
-                fontWeight: 600,
-                lineHeight: 1.2,
-                transition:
-                  'background-color var(--yr-motion-base) ease, color var(--yr-motion-base) ease',
-              }}
-            >
-              Make your Yalemoji
-            </Box>
-          )}
-        </MenuItem>
+        {linksToYalemoji ? (
+          <MenuItem
+            component={YalemojiLink}
+            href={avatar ? YALEMOJI_EDITOR_URL : YALEMOJI_CREATE_URL}
+            onClick={handleClose}
+            aria-label={avatar ? 'Edit your Yalemoji' : 'Make your Yalemoji'}
+            disableRipple
+            sx={{
+              ...headerTileSx,
+              '&:hover, &.Mui-focusVisible': {
+                backgroundColor: 'var(--yr-blue)',
+              },
+              '&:hover .yr-yalemoji-create, &:focus-visible .yr-yalemoji-create': {
+                backgroundColor: 'transparent',
+                color: 'white',
+              },
+              ...menuItemFocusRingSx,
+            }}
+          >
+            {headerContent}
+          </MenuItem>
+        ) : (
+          // The lookup has not answered, or is unavailable: show initials, offer nothing.
+          <Box sx={headerTileSx}>{headerContent}</Box>
+        )}
         <MenuItem
           component={Link}
           to="/about"

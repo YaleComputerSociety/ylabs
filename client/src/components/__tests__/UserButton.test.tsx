@@ -142,6 +142,34 @@ describe('UserButton Yalemoji', () => {
     expect(create.getAttribute('href')).toBe('https://yalemoji.com/create?ref=ylabs&mode=light');
   });
 
+  it('shows initials and offers nothing when the lookup is unavailable', async () => {
+    // beforeEach answers every request with 503, the server's "lookup unavailable".
+    const fetch = vi.mocked(globalThis.fetch);
+    renderUserButton();
+    await waitFor(() => expect(fetch).toHaveBeenCalled());
+
+    const button = screen.getByRole('button', { name: 'Open user menu' });
+    expect(button.textContent).toBe('AC');
+    fireEvent.click(button);
+
+    const menu = screen.getByRole('menu');
+    expect(within(menu).getByText('AC')).toBeTruthy();
+    expect(screen.queryByText('Make your Yalemoji')).toBeNull();
+    expect(screen.queryByRole('menuitem', { name: /yalemoji/i })).toBeNull();
+    expect(menu.querySelector('a[href*="yalemoji.com"]')).toBeNull();
+    expect(screen.getByRole('menuitem', { name: /logout/i })).toBeTruthy();
+  });
+
+  it('offers nothing while the first lookup is still pending', () => {
+    vi.mocked(globalThis.fetch).mockImplementation(() => new Promise<Response>(() => {}));
+    renderUserButton();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open user menu' }));
+
+    expect(screen.queryByText('Make your Yalemoji')).toBeNull();
+    expect(screen.queryByRole('menuitem', { name: /yalemoji/i })).toBeNull();
+  });
+
   it('passes dark mode to Yalemoji when dark is active', async () => {
     document.documentElement.dataset.theme = 'dark';
     answerYalemoji(null);

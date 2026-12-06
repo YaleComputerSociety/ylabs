@@ -4,6 +4,7 @@ import {
   YALEMOJI_RETURN_KEY,
   YALEMOJI_STORAGE_KEY,
   clearYalemojiCache,
+  isYalemojiConfirmed,
   markYalemojiVisit,
   subscribeYalemoji,
   toYalemojiAvatar,
@@ -125,6 +126,34 @@ describe('yalemoji cache', () => {
 
     expect(listener).toHaveBeenLastCalledWith(avatar(1));
     expect(listener).not.toHaveBeenCalledWith(null);
+  });
+
+  it('confirms "no avatar" only after the API answers, never on an unavailable lookup', async () => {
+    const unavailable = respondWith({ error: 'Yalemoji lookup unavailable' }, 503);
+    subscribeYalemoji('zz999', vi.fn());
+    expect(isYalemojiConfirmed('zz999')).toBe(false);
+    await flush();
+    expect(unavailable).toHaveBeenCalledTimes(1);
+    expect(isYalemojiConfirmed('zz999')).toBe(false);
+
+    clearYalemojiCache();
+    vi.restoreAllMocks();
+    respondWith({ netid: 'zz999', yalemoji: null });
+    const confirmedAtCall: boolean[] = [];
+    const listener = vi.fn(() => {
+      confirmedAtCall.push(isYalemojiConfirmed('zz999'));
+    });
+    subscribeYalemoji('ZZ999', listener);
+    await flush();
+    await flush();
+
+    expect(listener).toHaveBeenLastCalledWith(null);
+    // The listener call that delivers the answer already sees it confirmed.
+    expect(confirmedAtCall).toEqual([false, true]);
+    expect(isYalemojiConfirmed(' zz999 ')).toBe(true);
+
+    markYalemojiVisit();
+    expect(isYalemojiConfirmed('zz999')).toBe(false);
   });
 
   it('refreshes when the student comes back from Yalemoji', async () => {
