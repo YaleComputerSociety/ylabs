@@ -308,7 +308,7 @@
     "express-rate-limit": "^8.7.0",
     "http-cache-semantics": "^4.2.0",
     "meilisearch": "^0.62.0",
-    "mongodb": "~7.8.0",
+    "mongodb": "~7.9.0",
     "mongoose": "^9.12.2",
     "passport": "^0.7.0",
     "pdfjs-dist": "^6.3.289"

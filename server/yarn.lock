@@ -3227,7 +3227,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mongodb@npm:~7.8, mongodb@npm:~7.8.0":
+"mongodb@npm:~7.8":
   version: 7.8.0
   resolution: "mongodb@npm:7.8.0"
   dependencies:
@@ -3258,6 +3258,40 @@ __metadata:
     socks:
       optional: true
   checksum: 10c0/abdf1e7465717963839c26cc2d785ca73036a8ef84574080e6ac59077182c396a0a310f726dbe432efa05c5d9b72deb4049cf395bbe2976a2d3b58c299462017
+  languageName: node
+  linkType: hard
+
+"mongodb@npm:~7.9.0":
+  version: 7.9.0
+  resolution: "mongodb@npm:7.9.0"
+  dependencies:
+    "@mongodb-js/saslprep": "npm:^1.5.0"
+    bson: "npm:^7.3.2"
+    mongodb-connection-string-url: "npm:^7.0.2"
+  peerDependencies:
+    "@aws-sdk/credential-providers": ^3.806.0
+    "@mongodb-js/zstd": ^7.0.0
+    gcp-metadata: ^7.0.1
+    kerberos: ^7.0.0
+    mongodb-client-encryption: ^7.2.0
+    snappy: ^7.3.2
+    socks: ^2.8.6
+  peerDependenciesMeta:
+    "@aws-sdk/credential-providers":
+      optional: true
+    "@mongodb-js/zstd":
+      optional: true
+    gcp-metadata:
+      optional: true
+    kerberos:
+      optional: true
+    mongodb-client-encryption:
+      optional: true
+    snappy:
+      optional: true
+    socks:
+      optional: true
+  checksum: 10c0/383053508163ac9ce4c39718165387b1df8f9db11b4801e2c6b7b846825cd940734064e4134bc61ddd0d03ef956b47a397ad35b7bcfb81f220b63ea36ee50b47
   languageName: node
   linkType: hard
 
@@ -4067,7 +4101,7 @@ __metadata:
     express-rate-limit: "npm:^8.7.0"
     http-cache-semantics: "npm:^4.2.0"
     meilisearch: "npm:^0.62.0"
-    mongodb: "npm:~7.8.0"
+    mongodb: "npm:~7.9.0"
     mongodb-memory-server: "npm:^11.3.0"
     mongoose: "npm:^9.12.2"
     passport: "npm:^0.7.0"
