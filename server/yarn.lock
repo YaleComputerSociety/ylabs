@@ -3227,7 +3227,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mongodb@npm:~7.8, mongodb@npm:~7.8.0":
+"mongodb@npm:~7.8.0":
   version: 7.8.0
   resolution: "mongodb@npm:7.8.0"
   dependencies:
@@ -3261,18 +3261,52 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mongoose@npm:9.12.2":
-  version: 9.12.2
-  resolution: "mongoose@npm:9.12.2"
+"mongodb@npm:~7.9":
+  version: 7.9.1
+  resolution: "mongodb@npm:7.9.1"
+  dependencies:
+    "@mongodb-js/saslprep": "npm:^1.5.0"
+    bson: "npm:^7.3.2"
+    mongodb-connection-string-url: "npm:^7.0.2"
+  peerDependencies:
+    "@aws-sdk/credential-providers": ^3.806.0
+    "@mongodb-js/zstd": ^7.0.0
+    gcp-metadata: ^7.0.1
+    kerberos: ^7.0.0
+    mongodb-client-encryption: ^7.2.0
+    snappy: ^7.3.2
+    socks: ^2.8.6
+  peerDependenciesMeta:
+    "@aws-sdk/credential-providers":
+      optional: true
+    "@mongodb-js/zstd":
+      optional: true
+    gcp-metadata:
+      optional: true
+    kerberos:
+      optional: true
+    mongodb-client-encryption:
+      optional: true
+    snappy:
+      optional: true
+    socks:
+      optional: true
+  checksum: 10c0/d62b1fe8db85301fbc31fb0b9777132643e10b93b477e6ffba449ea74f90af44a4d0e13179b23de450df6769319c316dd22967539c7427c47c45d812b09da74c
+  languageName: node
+  linkType: hard
+
+"mongoose@npm:9.13.5":
+  version: 9.13.5
+  resolution: "mongoose@npm:9.13.5"
   dependencies:
     "@standard-schema/spec": "npm:^1.1.0"
     kareem: "npm:3.4.1"
-    mongodb: "npm:~7.8"
+    mongodb: "npm:~7.9"
     mpath: "npm:0.9.0"
     mquery: "npm:6.0.1"
     ms: "npm:2.1.3"
     sift: "npm:17.1.4"
-  checksum: 10c0/f275003f6c21bf42e6bd6cff609f6484e4c8cc685cfaedb81fee6a6d35e8f2996b55a39e9b615ba287474bbee9e2edfc9e1e4b506f19938a066629a14fabd764
+  checksum: 10c0/05ad9961fa5c2817fe7ae77f94d117d0af4d4de4a91ba601c0620862214d2d75bc3c797b8894a452ee922e0c033697ec0181e2af3d7ca1d8998fe45502704cbb
   languageName: node
   linkType: hard
 
@@ -4069,7 +4103,7 @@ __metadata:
     meilisearch: "npm:^0.62.0"
     mongodb: "npm:~7.8.0"
     mongodb-memory-server: "npm:^11.3.0"
-    mongoose: "npm:^9.12.2"
+    mongoose: "npm:^9.13.5"
     passport: "npm:^0.7.0"
     pdfjs-dist: "npm:^6.3.289"
     tsup: "npm:^8.5.1"
